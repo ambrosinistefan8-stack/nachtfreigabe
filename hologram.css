@@ -1,0 +1,153 @@
+.hologram {
+  margin-bottom: 1.25rem;
+  border: 1px solid #4c3b6a;
+  border-radius: 0.92rem;
+  background: linear-gradient(110deg, #1f1734, #191526 72%);
+}
+
+.hologram summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.86rem 1.05rem;
+  color: #f2e8ff;
+  font-size: 0.9rem;
+  font-weight: 660;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hologram summary::-webkit-details-marker { display: none; }
+.hologram summary:focus-visible { outline: 2px solid #e3d3ff; outline-offset: 3px; border-radius: 0.85rem; }
+.hologram summary::after {
+  width: 0.52rem;
+  height: 0.52rem;
+  margin-left: auto;
+  border: solid #c5adff;
+  border-width: 0 1px 1px 0;
+  content: "";
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.hologram[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.holo-summary-note { color: #cbbadc; font-size: 0.72rem; font-weight: 400; }
+.holo-symbol {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #d3b4ff;
+  border-radius: 0.15rem;
+  box-shadow: 0 0 12px #b377eeb8;
+  transform: rotate(45deg) scale(0.72);
+}
+
+.holo-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  gap: 1.1rem;
+  align-items: center;
+  padding: 0.2rem 1rem 1rem;
+}
+
+.holo-stage {
+  --holo-color: #d5a7ff;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #4a3968;
+  border-radius: 0.72rem;
+  background:
+    radial-gradient(ellipse at 50% 77%, #6b3eae51 0, transparent 68%),
+    linear-gradient(155deg, #151124, #100d1c);
+  perspective: 700px;
+}
+
+.holo-stage[data-status="ready"] { --holo-color: #a7f4d1; }
+.holo-stage[data-status="pending"] { --holo-color: #f0c68c; }
+.holo-stage[data-status="blocked"] { --holo-color: #ffaec2; }
+.holo-floor {
+  position: absolute;
+  inset: 57% -20% -100%;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, #d6aaff49 0 1px, transparent 1px 1.4rem),
+    repeating-linear-gradient(90deg, #d6aaff3a 0 1px, transparent 1px 1.4rem);
+  mask-image: linear-gradient(0deg, transparent 25%, #000 52%, transparent 99%);
+  transform-origin: top;
+  transform: rotateX(58deg);
+}
+
+.holo-deck {
+  position: relative;
+  width: min(64%, 18rem);
+  aspect-ratio: 2 / 1;
+  margin-block: 1rem 1.6rem;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(10deg + var(--holo-pointer-x, 0deg)))
+    rotateY(calc(var(--holo-angle, -11deg) + var(--holo-pointer-y, 0deg)));
+  transition: transform 170ms ease-out;
+}
+
+.holo-sheet, .holo-photo {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 1px solid color-mix(in srgb, var(--holo-color), #513777 55%);
+  border-radius: 0.5rem;
+}
+
+.holo-sheet-back {
+  opacity: 0.44;
+  background: #523a7547;
+  transform: translate3d(-1.12rem, 0.7rem, -26px);
+}
+
+.holo-sheet-mid {
+  opacity: 0.74;
+  background: #6d469c45;
+  transform: translate3d(-0.55rem, 0.34rem, -13px);
+}
+
+.holo-photo.thumb {
+  margin: 0;
+  box-shadow: 0 0 1.35rem color-mix(in srgb, var(--holo-color), transparent 60%);
+  transform: translateZ(8px);
+}
+
+.holo-stage[data-status="blocked"] .holo-photo { filter: saturate(0.55) brightness(0.78); }
+.holo-information { min-width: 0; padding: 0.3rem 0.35rem; }
+.holo-information h2 { margin: 0.35rem 0 0.5rem; font-size: clamp(1.16rem, 2.6vw, 1.5rem); }
+.holo-timestamp { margin: 0; color: #dac0fa; font-size: 0.76rem; }
+.holo-information .status[hidden] { display: none; }
+.holo-information label {
+  display: block;
+  margin-top: 0.92rem;
+  color: #cfbedf;
+  font-size: 0.77rem;
+}
+
+.holo-control-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.64rem;
+  margin-top: 0.35rem;
+}
+
+.holo-control-row button { min-width: 2.25rem; padding: 0.15rem 0.58rem 0.23rem; font-size: 1.05rem; }
+.holo-control-row button:disabled { opacity: 0.51; }
+#holo-time { width: 100%; margin: 0; accent-color: #d0abff; }
+.holo-position { margin: 0.32rem 0 0; color: #baa9cd; font-size: 0.72rem; }
+
+@media (max-width: 42rem) {
+  .holo-body { grid-template-columns: 1fr; gap: 0.65rem; }
+  .holo-stage { min-height: 9rem; }
+  .holo-summary-note { font-size: 0.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-deck { transform: rotateX(8deg) rotateY(-7deg); transition: none; }
+}

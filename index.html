@@ -6,6 +6,8 @@
   <meta name="color-scheme" content="dark">
   <title>Nachtfreigabe · Club photo review</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hologram.css">
+  <script src="hologram.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -39,6 +41,32 @@
         </div>
       </dl>
     </section>
+
+    <details id="hologram" class="hologram">
+      <summary><span class="holo-symbol" aria-hidden="true"></span>Hologram timeline <span class="holo-summary-note">3D photo view</span></summary>
+      <div class="holo-body">
+        <div id="holo-stage" class="holo-stage" aria-hidden="true">
+          <div class="holo-floor"></div>
+          <div class="holo-deck">
+            <div class="holo-sheet holo-sheet-back"></div>
+            <div class="holo-sheet holo-sheet-mid"></div>
+            <div id="holo-frame" class="holo-photo thumb"></div>
+          </div>
+        </div>
+        <div class="holo-information">
+          <p id="holo-timestamp" class="holo-timestamp"></p>
+          <h2 id="holo-title">Photo timeline</h2>
+          <span id="holo-state" class="status"></span>
+          <label for="holo-time">Move through the photo sequence</label>
+          <div class="holo-control-row">
+            <button type="button" id="holo-prev" class="button-secondary" aria-label="Previous photo">‹</button>
+            <input id="holo-time" type="range" min="0" max="0" value="0" step="1" disabled>
+            <button type="button" id="holo-next" class="button-secondary" aria-label="Next photo">›</button>
+          </div>
+          <p id="holo-position" class="holo-position"></p>
+        </div>
+      </div>
+    </details>
 
     <div class="review-workspace">
       <section class="photo-panel" aria-labelledby="photos-title">

@@ -185,9 +185,14 @@ function thumbnail(photo, enlarged = false) {
     return '<span class="' + frameClass + " tone-" + photo.tone + " shot-" + photo.id + '" aria-hidden="true">' +
       '<span class="photo-label shot-time">' + photo.time + "</span></span>";
   }
-  if (!urls.has(photo.id)) urls.set(photo.id, URL.createObjectURL(photo.blob));
-  return '<span class="' + frameClass + '"><img src="' + escapeText(urls.get(photo.id)) +
+  return '<span class="' + frameClass + '"><img src="' + escapeText(photoPreviewUrl(photo)) +
     '" alt="' + (enlarged ? escapeText(photo.title) : "") + '"></span>';
+}
+
+function photoPreviewUrl(photo) {
+  if (!photo.blob) return "";
+  if (!urls.has(photo.id)) urls.set(photo.id, URL.createObjectURL(photo.blob));
+  return urls.get(photo.id);
 }
 
 function qualitySummary(photo) {
@@ -211,6 +216,13 @@ function render() {
     button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
   }
   if (!visible.some((photo) => photo.id === selectedId)) selectedId = visible[0]?.id;
+  document.dispatchEvent(new CustomEvent("nachtfreigabe:timeline", { detail: {
+    selectedId,
+    photos: photos.map((photo) => ({
+      id: photo.id, title: photo.title, time: photo.time, addedAt: photo.addedAt,
+      tone: photo.tone, preview: photoPreviewUrl(photo), status: consentStatus(photo), release: photo.release,
+    })),
+  } }));
   list.innerHTML = visible.length ? visible.map((photo) => {
     const status = consentStatus(photo);
     const selected = photo.id === selectedId;
@@ -324,6 +336,16 @@ list.addEventListener("click", (event) => {
   list.querySelector('[aria-pressed="true"]')?.focus();
 });
 
+document.addEventListener("nachtfreigabe:timeline-select", (event) => {
+  const id = event.detail;
+  const photo = photos.find((entry) => entry.id === id);
+  if (changing || id === selectedId || !photo) return;
+  selectedId = id;
+  if (filter !== "all" && filter !== consentStatus(photo)) filter = "all";
+  feedback = "";
+  render();
+});
+
 details.addEventListener("change", (event) => {
   const control = event.target.closest("[data-person]");
   if (!control || changing) return;
@@ -384,7 +406,7 @@ photoForm.addEventListener("submit", async (event) => {
     const image = await readRaster(file);
     const title = (photoTitle.value.trim() || file.name.replace(/\.[^.]+$/, "") || "Club photo").slice(0, 100);
     const id = "photo-" + Array.from(crypto.getRandomValues(new Uint8Array(12)), (byte) => byte.toString(16).padStart(2, "0")).join("");
-    const photo = { id, title, people, decisions: people.map(() => "pending"), ...image };
+    const photo = { id, title, people, decisions: people.map(() => "pending"), addedAt: new Date().toISOString(), ...image };
     if (database) await storedTransaction((store) => store.add(photo));
     photos = [...photos, photo];
     filter = "all";
