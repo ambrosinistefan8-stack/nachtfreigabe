@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Nachtfreigabe · Club photo review</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Nachtfreigabe</div>
+      <span class="demo-label">On-device photo review</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p id="event-name" class="event-name">Autumn Run</p>
+        <h1 id="page-title">Review club photos</h1>
+        <p>A photo is ready for release when everyone visible in it has given consent.</p>
+      </div>
+
+      <dl class="counts" aria-label="Photo status totals">
+        <div class="count count-ready">
+          <dt>Ready</dt>
+          <dd id="num-ready">0</dd>
+        </div>
+        <div class="count count-pending">
+          <dt>Pending</dt>
+          <dd id="num-pending">0</dd>
+        </div>
+        <div class="count count-blocked">
+          <dt>Blocked</dt>
+          <dd id="num-blocked">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="review-workspace">
+      <section class="photo-panel" aria-labelledby="photos-title">
+        <header class="photo-panel-header">
+          <div class="panel-title">
+            <h2 id="photos-title">Photos</h2>
+            <span id="photo-count" aria-live="polite" class="photo-count"></span>
+          </div>
+          <div id="filter" class="filter" role="group" aria-label="Filter photos by status">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="ready" aria-pressed="false">Ready</button>
+            <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+            <button type="button" data-filter="blocked" aria-pressed="false">Blocked</button>
+          </div>
+          <div class="photo-panel-actions">
+            <button type="button" id="add-photo" class="button-secondary">Add a photo</button>
+            <p>Includes sample entries. Added photos are handled in this browser.</p>
+          </div>
+        </header>
+        <div id="photo-list" class="photo-list"></div>
+      </section>
+
+      <aside id="details" class="details" aria-label="Consent details">
+        <p class="details-copy">Select a photo to review consent.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="photo-dialog" aria-labelledby="add-photo-title" aria-describedby="add-photo-copy">
+    <form id="photo-form" method="dialog">
+      <h2 id="add-photo-title">Add a photo</h2>
+      <p id="add-photo-copy">Choose an image and list everyone visible in it. You can record consent after adding it.</p>
+
+      <label for="photo-file">Photo</label>
+      <input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" required autofocus>
+
+      <label for="photo-title">Title <span class="optional">(optional)</span></label>
+      <input id="photo-title" name="title" type="text" maxlength="100" autocomplete="off" placeholder="Finish line group">
+
+      <label for="photo-people">People visible <span class="optional">(one per line)</span></label>
+      <textarea id="photo-people" name="people" rows="3" maxlength="2000" required placeholder="Alex&#10;Jordan"></textarea>
+
+      <p id="photo-error" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-photo" class="button-secondary">Cancel</button>
+        <button type="submit" class="button-primary">Add photo</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
